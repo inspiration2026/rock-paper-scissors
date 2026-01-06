@@ -2,6 +2,26 @@ console.log("JavaScript is linked and running!");
 
 let humanScore = 0;
 let computerScore = 0;
+// DOM manipulation----------
+const btn1 = document.querySelector("#btn1");
+const btn2 = document.querySelector("#btn2");
+const btn3 = document.querySelector("#btn3");
+
+const score = document.querySelector(".score");
+
+const roundChoices = document.createElement("div");
+roundChoices.classList.add("bottomText");
+score.appendChild(roundChoices);
+
+const roundResult = document.createElement("div");
+roundResult.classList.add("bottomText");
+score.appendChild(roundResult);
+
+const currentScore = document.createElement("div");
+currentScore.classList.add("bottomText");
+score.appendChild(currentScore);
+
+
 
  // RND & Human choice----------------------------------------------------
         
@@ -10,24 +30,37 @@ let computerScore = 0;
     console.log(x);
     if (x < 0.33) {return ("Rock")} else if (x<0.66) {return ("Paper")} else {return ("Scissors")}
     }
-        
 
-    function getHumanChoice() {
-    let y = prompt ('Choose a number: Rock - 1, Paper - 2 or Scissors - 3')
-    if (y === "1") {return ("Rock")} else if (y === "2") {return ("Paper")} else if (y === "3") {return ("Scissors")}
-    }
+btn1.addEventListener ("click",  () => {
+    humanChoice = "Rock";
+    const computerChoice = getComputerChoice();                                    
+    playRound(humanChoice,computerChoice);
+});
+btn2.addEventListener ("click",  () => {
+    humanChoice = "Paper";
+    const computerChoice = getComputerChoice(); 
+    playRound(humanChoice,computerChoice);
+});
+btn3.addEventListener ("click",  () => {
+    humanChoice = "Scissors";
+    const computerChoice = getComputerChoice(); 
+    playRound(humanChoice,computerChoice);
+});
+
+
     
 
        // Playing Round----------------------------------------------------
     function playRound(humanChoice,computerChoice) {  
-        console.log (`Human choose: ${humanChoice}` + ` /// ` + `Computer choose: ${computerChoice}`);
+        roundChoices.textContent = (`Human choose: ${humanChoice}` + ` /// ` + `Computer choose: ${computerChoice}`);
             if (
             (humanChoice === "Rock" && computerChoice === "Scissors") || 
             (humanChoice === "Paper" && computerChoice === "Rock") || 
             (humanChoice === "Scissors" && computerChoice === "Paper")
              ) {
                 humanScore +=1 ;
-                console.log ("Human win this round");
+                roundResult.textContent = ("You win this round");
+                roundResult.setAttribute ("style", "color: rgb(14, 192, 14)")
              }
                 else if (
                 (humanChoice === "Rock" && computerChoice === "Paper") || 
@@ -35,39 +68,31 @@ let computerScore = 0;
                 (humanChoice === "Scissors" && computerChoice === "Rock")
                 ) {
                     computerScore +=1 ;
-                    console.log ("Computer win this round");
+                    roundResult.textContent = ("Computer win this round");
+                    roundResult.setAttribute ("style", "color: rgba(190, 22, 22, 1)")
                  }
                     else {
-                        console.log("It's a tie this round!");
+                        roundResult.textContent = ("It's a tie this round!");
+                        roundResult.setAttribute ("style", "color: rgb(32, 149, 164)")
                     }  
 
 
-        console.log(`Current score - Human: ${humanScore} | Computer: ${computerScore}`); 
-    }
+        currentScore.textContent = (`Current score - Human: ${humanScore} | Computer: ${computerScore}`); 
 
-// Playing Game----------------------------------------------------
-    function playGame (roundsLeft, currentRound = 1) {
+        if (humanScore === 5) {
+            roundChoices.textContent = ('');
+            roundResult.textContent = ("Game Finished. You WON !!!");
+            roundResult.setAttribute ("style", "color: rgb(14, 192, 14)");
+            currentScore.textContent = (`Final score - Human: ${humanScore} | Computer: ${computerScore}`); 
+            humanScore = 0, computerScore = 0;
 
-        if (roundsLeft === 0) {
-              console.log("Game Over");
-              console.log(`Final Score - Human: ${humanScore} | Computer: ${computerScore}`);
-              if (humanScore>computerScore) {
-                console.log ("Human won the game!");
-            }
-              else if (humanScore<computerScore) {
-                console.log ("Computer won the game!");
-            }
-              else {
-                console.log ("It's a draw!");
-            }
-              return;
         }
-    console.log (`--- Round ${currentRound} ---`);
-    const computerChoice = getComputerChoice();
-    const humanChoice = getHumanChoice();
-    playRound(humanChoice,computerChoice);
-    playGame (roundsLeft - 1, currentRound + 1);
+            else if (computerScore === 5) {
+                roundChoices.textContent = ('');
+                roundResult.textContent = ("Game Finished. You LOST !!!");
+                roundResult.setAttribute ("style", "color: rgba(190, 22, 22, 1)");
+                currentScore.textContent = (`Final score - Human: ${humanScore} | Computer: ${computerScore}`); 
+                humanScore = 0, computerScore = 0;
+            }
     }
-const askrounds = prompt ("How many rounds do you want to play? (1-10)");
-const rounds = Number (askrounds);
-playGame(rounds);
+
